@@ -39,6 +39,7 @@
   --shadow:rgba(43,27,29,.26);
   --tape:rgba(251,235,165,.88);
   --focus:#B03A73;
+  --edge:#2B1B1D;
   --font-display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
   --font-marker:'Permanent Marker','Marker Felt','Comic Sans MS',cursive;
   --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -57,6 +58,7 @@
     --line:rgba(246,233,228,.22);
     --shadow:rgba(0,0,0,.55);
     --focus:#F6A3C3;
+    --edge:#9C4A6E;
     color-scheme:dark;
   }
 }
@@ -69,6 +71,7 @@
   --line:rgba(246,233,228,.22);
   --shadow:rgba(0,0,0,.55);
   --focus:#F6A3C3;
+  --edge:#9C4A6E;
   color-scheme:dark;
 }
 
@@ -131,9 +134,12 @@ h1:focus{outline:none}
 .btn:hover{background:var(--blush);color:var(--dark);border-color:var(--dark);transform:translateY(-2px) rotate(-1deg)}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn.primary:hover{background:var(--blush);color:var(--dark)}
-.btn.pop{background:var(--blush);color:var(--dark);border-color:var(--dark);box-shadow:0 5px 0 var(--dark);font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
+.btn.pop{background:var(--blush);color:var(--dark);border-color:var(--edge);box-shadow:0 5px 0 var(--edge);font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
 .btn.pop em{font-style:italic}
-.btn.pop:hover{background:var(--pink);transform:translateY(2px);box-shadow:0 3px 0 var(--dark)}
+.btn.pop:hover{background:var(--pink);color:var(--dark);border-color:var(--edge);transform:translateY(2px);box-shadow:0 3px 0 var(--edge)}
+.btn.pop:active{transform:translateY(5px);box-shadow:0 0 0 var(--edge)}
+.btn.pop.light{background:var(--card)}
+.btn.pop.light:hover{background:var(--blush)}
 .sticker{
   display:inline-flex;align-items:center;min-height:44px;padding:6px 20px;border:0;border-radius:999px;
   background:var(--bg,var(--card));color:var(--dark);font-family:var(--font-marker);font-size:clamp(1.05rem,2.6vw,1.3rem);
@@ -151,9 +157,9 @@ h1:focus{outline:none}
 /* sticky nav */
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background-color:var(--paper);background-image:var(--grain);border-bottom:2px dashed var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:6px;flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:none;border:0;padding:6px 8px 6px 0;min-height:44px;color:#CC6A92;text-align:left}
-.brand .b1{font-family:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;font-size:1.2rem;line-height:1.1;margin:0 0 -.4em 0;position:relative;z-index:1;color:inherit}
-.brand .b2{font-family:var(--font-display);font-weight:600;font-size:1.4rem;letter-spacing:-.02em;line-height:1;text-transform:lowercase;font-variation-settings:'opsz' 48}
+.brand{display:flex;align-items:baseline;gap:5px;background:none;border:0;padding:6px 8px 6px 0;min-height:44px;color:var(--ink);text-align:left}
+.brand .b1{font-family:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;font-size:1.75rem;line-height:1;color:var(--berry)}
+.brand .b2{font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;line-height:1;font-variation-settings:'opsz' 48}
 .nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 .nav button.link{
   background:none;border:0;border-radius:8px;padding:8px 14px;min-height:44px;
@@ -432,16 +438,22 @@ section{position:relative;padding-block:clamp(48px,7vw,96px);scroll-margin-top:c
 }
 .contact .wrap{position:relative}
 .contact h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,9vw,6.4rem);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
-.torn-wrap{position:relative;display:inline-block;margin-top:38px;filter:drop-shadow(0 8px 12px rgba(43,27,29,.35))}
-.torn{
-  background:var(--card);color:var(--card-ink);padding:24px 34px 20px;transform:rotate(-1.5deg);
-  clip-path:polygon(0 4%,3% 0,8% 3%,14% 0,21% 4%,30% 0,38% 3%,47% 0,55% 4%,64% 0,72% 3%,81% 0,90% 4%,96% 0,100% 3%,100% 96%,95% 100%,88% 97%,79% 100%,70% 96%,60% 100%,50% 97%,41% 100%,31% 96%,22% 100%,13% 97%,6% 100%,0 96%);
+/* letter: lined note card tucked into a pink envelope */
+.letter{position:relative;width:min(520px,100%);margin:44px auto 0;padding:0 7% 36px}
+.letter .note{
+  position:relative;z-index:1;background-color:var(--card);color:var(--card-ink);text-align:left;
+  padding:24px 24px 150px;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(43,27,29,.12);
+  background-image:repeating-linear-gradient(transparent 0 27px,#E8DCD9 27px 28px);background-position:0 20px;
 }
-.torn-wrap .bclip{top:-26px;left:50%;margin-left:-21px;transform:rotate(-8deg);z-index:2}
-.torn .mono{display:block;color:var(--card-soft);margin-bottom:6px}
-.torn .mail{font-family:var(--font-marker);font-size:clamp(1.2rem,3.4vw,1.8rem);overflow-wrap:anywhere}
-.copy-btn{margin-top:22px;display:block;margin-inline:auto;background:var(--card);border:2px solid var(--dark);border-radius:999px;padding:10px 22px;min-height:46px;font-family:var(--font-marker);font-size:1.05rem;color:var(--dark)}
-.copy-btn:hover{background:var(--dark);color:var(--card)}
+.letter .note p{font-family:var(--font-marker);font-size:1.05rem;line-height:28px;max-width:34ch}
+.letter .note .mail{display:block;margin-top:6px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:28px;overflow-wrap:anywhere}
+.letter .env{
+  position:absolute;z-index:2;left:0;right:0;bottom:0;height:176px;background:var(--blush);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 14px 24px rgba(43,27,29,.18));
+}
+.letter .env::before{content:"";position:absolute;inset:0;background:#F2B3CB;clip-path:polygon(0 0,50% 56%,0 100%)}
+.letter .env::after{content:"";position:absolute;inset:0;background:#F9D3E2;clip-path:polygon(100% 0,50% 56%,100% 100%)}
+.copy-btn{margin-top:28px}
 footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-soft)}
 
 @media (max-width:860px){
@@ -527,7 +539,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
 <header class="topbar">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <button class="brand" data-go="home" aria-label="Anna's portfolio, home"><span class="b1">Anna's</span><span class="b2">PORTFOLIO</span></button>
+      <button class="brand" data-go="home" aria-label="Anna's portfolio, home"><span class="b1">Anna's</span><span class="b2">portfolio</span></button>
       <ul>
         <li><button class="link" data-nav="work" data-go="home" data-scroll="folders">Work</button></li>
         <li><button class="link" data-nav="about" data-go="about">About</button></li>
@@ -556,8 +568,8 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
         </div>
         <p class="hero-lede">I'm a <span class="hl">UX designer</span> who also makes <span class="hl">graphics and content</span>. Tap a sticker or open the folders below.</p>
         <div class="hero-cta">
-          <button class="btn primary" data-scroll="folders" type="button">See the work <span aria-hidden="true">↓</span></button>
-          <button class="btn" data-go="about" type="button">About me <span aria-hidden="true">→</span></button>
+          <button class="btn pop" data-scroll="folders" type="button"><span>See the <em>work</em></span></button>
+          <button class="btn pop light" data-go="about" type="button">About me</button>
         </div>
       </div>
 
@@ -760,14 +772,14 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   <svg class="star" style="right:9%;bottom:56px;width:46px;height:46px;transform:rotate(12deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-dots"/></svg>
   <div class="wrap">
     <h2>Let's make <span class="mk">something</span></h2>
-    <div class="torn-wrap">
-      <svg class="bclip pink" viewBox="0 0 80 76" aria-hidden="true"><use href="#bclip-dots"/></svg>
-      <div class="torn">
-        <span class="mono">Write to me</span>
+    <div class="letter">
+      <div class="note">
+        <p>Thanks for looking through my work. If you have a project in mind, write to me:</p>
         <span class="mail" id="mailText">annydear.pr@gmail.com</span>
       </div>
+      <div class="env" aria-hidden="true"></div>
     </div>
-    <button class="btn pop copy-btn" id="copyBtn" type="button">Copy email</button>
+    <button class="btn pop light copy-btn" id="copyBtn" type="button">Copy email</button>
   </div>
 </section>
 
