@@ -458,8 +458,12 @@ section{position:relative;padding-block:clamp(48px,7vw,96px);scroll-margin-top:c
 
 /* contact band */
 .contact{
-  position:relative;text-align:center;background-color:var(--paper-2);border-top:2px dashed var(--line);
+  position:relative;text-align:center;background-color:var(--paper-2);
   padding-block:clamp(64px,8vw,104px) clamp(56px,8vw,96px);scroll-margin-top:calc(72px + env(safe-area-inset-top,0px));overflow:hidden;
+}
+.contact::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:20px;background-color:var(--pink);
+  background-image:radial-gradient(circle,#fff 3px,transparent 3.5px);background-size:16px 16px;
 }
 .contact .wrap{position:relative}
 .contact h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,9vw,6.4rem);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
