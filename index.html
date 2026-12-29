@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anna Portfolio</title>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}</script>
 <meta name="description" content="Anna's portfolio: UX design, graphic design and content creation.">
 </head>
 <body>
@@ -311,18 +312,33 @@ section{position:relative;padding-block:clamp(48px,7vw,96px);scroll-margin-top:c
 .folder:hover .peek.p2,.folder:focus-visible .peek.p2{transform:translateY(-32%) rotate(10deg)}
 .folder:focus-visible{outline-offset:8px}
 
-/* worked with: plain PNG logos */
-.logo-wall{display:flex;flex-wrap:wrap;gap:30px 52px;align-items:center;justify-content:center;padding-block:8px}
-.logo-item{position:relative;height:60px;display:flex;align-items:center}
-.logo-item img{height:100%;width:auto;max-width:210px;object-fit:contain;display:block}
-.logo-empty{position:relative;display:grid;place-items:center;width:150px;height:60px;border:2px dashed var(--line);border-radius:10px;
-  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
-.logo-x{position:absolute;top:-12px;right:-14px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:1.05rem;line-height:1;display:grid;place-items:center;padding:0;opacity:0;transition:opacity .15s;z-index:2}
-.logo-item:hover .logo-x,.logo-x:focus-visible{opacity:1}
-@media (hover:none){.logo-x{opacity:1}}
-.logo-wall.one img{filter:brightness(0);opacity:.88}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-wall.one img{filter:brightness(0) invert(1)}}
-:root[data-theme="dark"] .logo-wall.one img{filter:brightness(0) invert(1)}
+/* worked with: logos on paper stickers in a slow scrolling row */
+.logos{position:relative;overflow:hidden;padding-block:18px 26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.logo-track{display:flex;gap:22px;width:max-content;animation:slide 48s linear infinite}
+.logos:hover .logo-track{animation-play-state:paused}
+.logo-set{display:flex;gap:22px}
+.logo-card{
+  flex:none;display:grid;place-items:center;width:210px;height:108px;padding:0 21px;
+  background:var(--card);border-radius:10px;box-shadow:0 1px 0 rgba(43,27,29,.06),0 8px 18px var(--shadow);
+  transform:rotate(var(--r,0deg));transition:transform .25s;
+}
+.logo-card:nth-child(4n+1){--r:-1.5deg}.logo-card:nth-child(4n+2){--r:1deg}.logo-card:nth-child(4n+3){--r:-.6deg}.logo-card:nth-child(4n){--r:1.6deg}
+.logo-card .lb{display:flex;align-items:center;justify-content:center;width:100%;height:64px}
+.logo-card img{display:block;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.78;transition:filter .25s,opacity .25s}
+.logo-card:hover{transform:rotate(0) translateY(-3px)}
+.logo-card:hover img{filter:none;opacity:1}
+@media (max-width:600px){
+  .logo-card{width:164px;height:88px;padding:0 16px}
+  .logo-card .lb{height:48px}
+  .logo-track,.logo-set{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .logos{-webkit-mask-image:none;mask-image:none}
+  .logo-track{animation:none;width:auto;justify-content:center}
+  .logo-set{flex-wrap:wrap;justify-content:center;gap:18px}
+  .logo-set+.logo-set{display:none}
+}
 .worked-foot{margin-top:38px;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;justify-content:center}
 .fine{font-size:.85rem;color:var(--ink-soft);max-width:62ch;text-align:center;flex-basis:100%;margin-top:10px}
 
@@ -479,6 +495,28 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   .pin.w2 .ph{aspect-ratio:4/3}
   .phone:nth-child(2){margin-top:0}
 }
+/* motion: only when html.motion is set (skipped for reduced motion) */
+@keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes drop{from{opacity:0;translate:0 -28px}to{opacity:1;translate:0 0}}
+@keyframes slidein{from{opacity:0;translate:36px 0}to{opacity:1;translate:0 0}}
+@keyframes pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+.motion .hero-copy>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.motion .hero-copy>:nth-child(2){animation-delay:.08s}
+.motion .hero-copy>:nth-child(3){animation-delay:.22s}
+.motion .hero-copy>:nth-child(4){animation-delay:.32s}
+.motion .hero-copy>:nth-child(5){animation-delay:.42s}
+.motion .burst{transform-origin:0 100%;animation:pop .5s .6s cubic-bezier(.3,1.5,.5,1) both}
+.motion .collage .back{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.motion .collage .photo-frame{animation:drop .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.motion .collage .strip{animation:slidein .8s .5s cubic-bezier(.2,.8,.2,1) both}
+.motion .collage .star{animation:pop .5s .8s cubic-bezier(.3,1.5,.5,1) both}
+.motion [data-reveal]{transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1)}
+.motion [data-reveal]:not(.in){opacity:0;translate:0 26px}
+.motion .folders [data-reveal]:nth-child(2){transition-delay:.1s}
+.motion .folders [data-reveal]:nth-child(3){transition-delay:.2s}
+.motion .letter .note{transition:translate 1s .25s cubic-bezier(.2,.8,.2,1)}
+.motion .letter:not(.in) .note{translate:0 110px}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ribbon .track{animation:none}
@@ -602,17 +640,17 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   <section id="folders">
     <svg class="star" style="right:4%;top:46px;width:46px;height:46px;transform:rotate(12deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-dots-sky"/></svg>
     <div class="wrap">
-      <div class="sec-head"><h2>Pick a <span class="mk">folder</span></h2><span class="felt" style="padding-left:20px">tap one to open it</span></div>
+      <div class="sec-head" data-reveal><h2>Pick a <span class="mk">folder</span></h2><span class="felt" style="padding-left:20px">tap one to open it</span></div>
       <div class="folders">
-        <button class="folder" data-go="ux" style="--f:var(--sky)" aria-label="Open UX design folder">
+        <button class="folder" data-go="ux" style="--f:var(--sky)" aria-label="Open UX design folder" data-reveal>
           <span class="f-back"></span><span class="peek p1"><i></i></span><span class="peek p2"><i></i></span>
           <span class="f-front"><span class="label"><svg class="bclip" viewBox="0 0 80 76" aria-hidden="true"><use href="#bclip"/></svg><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-gold"/></svg><b>UX Design</b><small>Case studies · web design</small></span></span>
         </button>
-        <button class="folder" data-go="graphic" style="--f:var(--blush)" aria-label="Open graphic design folder">
+        <button class="folder" data-go="graphic" style="--f:var(--blush)" aria-label="Open graphic design folder" data-reveal>
           <span class="f-back"></span><span class="peek p1"><i></i></span><span class="peek p2"><i></i></span>
           <span class="f-front"><span class="label"><svg class="bclip pink" viewBox="0 0 80 76" aria-hidden="true"><use href="#bclip-dots"/></svg><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-dots"/></svg><b>Graphic Design</b><small>Print · digital · campaigns</small></span></span>
         </button>
-        <button class="folder" data-go="content" style="--f:var(--butter)" aria-label="Open content creation folder">
+        <button class="folder" data-go="content" style="--f:var(--butter)" aria-label="Open content creation folder" data-reveal>
           <span class="f-back"></span><span class="peek p1"><i></i></span><span class="peek p2"><i></i></span>
           <span class="f-front"><span class="label"><svg class="bclip butter" viewBox="0 0 80 76" aria-hidden="true"><use href="#bclip"/></svg><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-gold"/></svg><b>Content Creation</b><small>Social posts · videos · UGC</small></span></span>
         </button>
@@ -625,9 +663,9 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   <section id="worked">
     <svg class="star" style="left:4%;top:44px;width:42px;height:42px;transform:rotate(-10deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-gold"/></svg>
     <div class="wrap">
-      <div class="sec-head" style="justify-content:center"><h2>Worked <span class="mk">with</span></h2><span class="felt butter" style="padding-left:20px">brands &amp; teams</span></div>
-      <div class="logo-wall" id="logoWall"></div>
+      <div class="sec-head" style="justify-content:center" data-reveal><h2>Worked <span class="mk">with</span></h2><span class="felt butter" style="padding-left:20px">brands &amp; teams</span></div>
     </div>
+    <div class="logos" id="logoWall" data-reveal><div class="logo-track" id="logoTrack"></div></div>
   </section>
 </main>
 
@@ -779,8 +817,8 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   <svg class="star" style="left:6%;bottom:48px;width:48px;height:48px;transform:rotate(-14deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-gold"/></svg>
   <svg class="star" style="right:9%;bottom:56px;width:46px;height:46px;transform:rotate(12deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-dots"/></svg>
   <div class="wrap">
-    <h2>Let's make <span class="mk">something great</span></h2>
-    <div class="letter">
+    <h2 data-reveal>Let's make <span class="mk">something great</span></h2>
+    <div class="letter" data-reveal>
       <div class="note">
         <p>Have a project, an opportunity, or a good idea? I’d love to hear about it.</p>
         <span class="mail" id="mailText">annydear.pr@gmail.com</span>
@@ -853,20 +891,48 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   }
   track.innerHTML = html;
 
-  /* worked with: add real PNG logos here, e.g. {src:'data:image/png;base64,...', alt:'Company'} */
-  var logos = [];
-  var wall = document.getElementById('logoWall');
-  if(logos.length){
+  /* worked with: logo files live in /logos. r = width / height, used to give every logo the same visual weight */
+  var logos = [
+    {src:'logos/telus.svg', alt:'TELUS', r:5.24},
+    {src:'logos/coast-capital.svg', alt:'Coast Capital', r:5.74},
+    {src:'logos/staples.svg', alt:'Staples', r:4.98},
+    {src:'logos/oceans.webp', alt:"Ocean's", r:2.82},
+    {src:'logos/gold-seal.webp', alt:'Gold Seal', r:4.85},
+    {src:'logos/nabati.webp', alt:'nabati', r:3.84},
+    {src:'logos/club-des-millionnaires.webp', alt:'Club des Millionnaires', r:4.30},
+    {src:'logos/nonna-pias.webp', alt:"Nonna Pia's", r:4.71},
+    {src:'logos/the-fleece-company.webp', alt:'The Fleece Company', r:9.55},
+    {src:'logos/vfw.webp', alt:'VFW', r:1},
+    {src:'logos/vkfw.webp', alt:'VKFW', r:3.30},
+    {src:'logos/consumer-choice-award.webp', alt:'Consumer Choice Award', r:0.85}
+  ];
+  var logoTrack = document.getElementById('logoTrack');
+  function logoSet(hidden){
+    var set = document.createElement('div'); set.className = 'logo-set';
+    if(hidden) set.setAttribute('aria-hidden','true');
     logos.forEach(function(l){
-      var box = document.createElement('div'); box.className = 'logo-item';
-      var im = document.createElement('img'); im.src = l.src; im.alt = l.alt + ' logo';
-      box.appendChild(im); wall.appendChild(box);
+      var card = document.createElement('div'); card.className = 'logo-card';
+      var box = document.createElement('span'); box.className = 'lb';
+      var im = document.createElement('img');
+      im.src = l.src; im.alt = hidden ? '' : l.alt + ' logo'; im.decoding = 'async';
+      /* equal area: height falls with the square root of the aspect ratio */
+      im.style.height = Math.min(100, 100 / Math.sqrt(l.r)) + '%';
+      box.appendChild(im); card.appendChild(box); set.appendChild(card);
     });
+    return set;
+  }
+  logoTrack.appendChild(logoSet(false));
+  logoTrack.appendChild(logoSet(true));
+
+  /* reveal sections as they scroll into view */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if(document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window){
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+    Array.prototype.forEach.call(reveals, function(el){ revealObs.observe(el); });
   } else {
-    for(var i = 0; i < 6; i++){
-      var ph = document.createElement('div'); ph.className = 'logo-empty'; ph.setAttribute('aria-hidden','true'); ph.textContent = 'logo';
-      wall.appendChild(ph);
-    }
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add('in'); });
   }
 
   /* copy email */
