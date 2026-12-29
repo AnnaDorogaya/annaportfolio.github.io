@@ -184,7 +184,9 @@ h1:focus{outline:none}
 .hero h1 .dot{color:var(--berry)}
 .burst{position:absolute;right:-.4em;top:-.12em;width:.78em;height:.78em;pointer-events:none;overflow:visible}
 .hero-labels{display:flex;flex-wrap:wrap;gap:14px 14px;margin-top:26px}
-.hero-lede{max-width:34ch;margin-top:22px;font-size:1.15rem;color:var(--ink-soft)}
+.hero-tagline{margin-top:26px;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(1.45rem,2.6vw,1.8rem);line-height:1.35;letter-spacing:-.01em}
+.hero-tagline .hl{white-space:nowrap}
+.hero-lede{max-width:36ch;margin-top:10px;font-size:1.15rem;color:var(--ink-soft)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero-cta .btn{font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
 .note-arrow{position:absolute;pointer-events:none;color:var(--ink)}
@@ -572,7 +574,8 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
           <button class="sticker" data-go="graphic" style="--bg:var(--blush);--r:2deg">Graphic Designer</button>
           <button class="sticker" data-go="content" style="--bg:var(--butter);--r:-2deg">Content Creator</button>
         </div>
-        <p class="hero-lede">I'm a <span class="hl">UX designer</span> who also makes <span class="hl">graphics and content</span>. Tap a sticker or open the folders below.</p>
+        <p class="hero-tagline"><span class="hl">Designer by day.</span><br><span class="hl">Content creator by night.</span></p>
+        <p class="hero-lede">I turn big ideas into intuitive experiences, distinctive visuals, and stories worth sharing.</p>
         <div class="hero-cta">
           <button class="btn pop" data-scroll="folders" type="button"><span>See the <em>work</em></span></button>
           <button class="btn pop light" data-go="about" type="button">About me</button>
