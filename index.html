@@ -350,7 +350,7 @@ section{position:relative;padding-block:clamp(48px,7vw,96px);scroll-margin-top:c
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding-top:14px;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
 .crumbs button{background:none;border:0;padding:12px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink)}
-.foldertabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.foldertabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,3vw,34px)}
 .ftab{
   background:var(--f);color:var(--dark);border:2px solid var(--dark);border-radius:12px 12px 0 0;padding:8px 18px;min-height:44px;
   font-family:var(--font-marker);font-size:1.05rem;opacity:.72;transition:opacity .15s,transform .15s;
@@ -789,7 +789,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
 <!-- UX -->
 <main id="view-ux" data-view="ux" hidden>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><span aria-current="page">UX design</span></nav>
     <div class="foldertabs" aria-label="Folders">
       <button class="ftab" style="--f:var(--sky)" data-go="ux" aria-current="page">UX design</button>
       <button class="ftab" style="--f:var(--blush)" data-go="graphic">Graphic design</button>
@@ -826,7 +825,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
 <!-- GRAPHIC -->
 <main id="view-graphic" data-view="graphic" hidden>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><span aria-current="page">Graphic design</span></nav>
     <div class="foldertabs" aria-label="Folders">
       <button class="ftab" style="--f:var(--sky)" data-go="ux">UX design</button>
       <button class="ftab" style="--f:var(--blush)" data-go="graphic" aria-current="page">Graphic design</button>
@@ -853,7 +851,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
 <!-- CONTENT -->
 <main id="view-content" data-view="content" hidden>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><span aria-current="page">Content creation</span></nav>
     <div class="foldertabs" aria-label="Folders">
       <button class="ftab" style="--f:var(--sky)" data-go="ux">UX design</button>
       <button class="ftab" style="--f:var(--blush)" data-go="graphic">Graphic design</button>
