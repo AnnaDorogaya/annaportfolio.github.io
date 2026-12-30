@@ -62,6 +62,7 @@
     --focus:#F6A3C3;
     --edge:#9C4A6E;
     --mark:rgba(246,163,195,.32);
+    --bandmix:45%;
     color-scheme:dark;
   }
 }
@@ -76,6 +77,7 @@
   --focus:#F6A3C3;
   --edge:#9C4A6E;
     --mark:rgba(246,163,195,.32);
+    --bandmix:45%;
   color-scheme:dark;
 }
 
@@ -111,7 +113,7 @@ h1:focus{outline:none}
 .marker{font-family:var(--font-marker);font-weight:400;line-height:1.1}
 .mk{display:inline-block;font-family:var(--font-marker);font-weight:400;color:var(--hi);letter-spacing:0;transform:rotate(-2deg)}
 .hl{background:linear-gradient(transparent 14%,var(--butter) 14% 90%,transparent 90%);color:var(--dark);padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ol{color:var(--f,var(--blush));-webkit-text-stroke:1.5px var(--dark);paint-order:stroke fill;font-weight:500}
+.ol{font-family:'Instrument Serif','Bodoni Moda',Georgia,serif;font-weight:400;font-size:1.18em;letter-spacing:-.02em;color:var(--ink);padding:0 .08em;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--f,var(--blush)) var(--bandmix,100%),transparent) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .tape{
   position:absolute;width:84px;height:26px;background-color:var(--tape);
   box-shadow:0 1px 2px var(--shadow);pointer-events:none;z-index:3;
