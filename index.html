@@ -1063,7 +1063,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     var prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
     var next = caseStudies[(i + 1) % caseStudies.length];
     var r = c.research || {}, d = c.design || {}, res = c.results || {};
-    var secs = [['cs-context','Context'],['cs-problem','Problem & solution'],['cs-research','Research'],['cs-design','Design'],['cs-results','Results'],['cs-learned','What I learned']];
+    var secs = [['cs-context','Project overview'],['cs-problem','The challenge'],['cs-research','Research & insights'],['cs-design','Design & iteration'],['cs-results','Outcomes & impact'],['cs-learned','Reflection']];
     var images = d.images || [];
     var html =
       '<nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><button data-go="ux">UX design</button><span aria-hidden="true">/</span><span aria-current="page">' + esc(c.title) + '</span></nav>' +
@@ -1078,25 +1078,25 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       '<div class="cs-layout">' +
         '<aside class="cs-toc" aria-label="On this page"><p>On this page</p><ol>' + secs.map(function(sct){ return '<li><button data-scroll="' + sct[0] + '">' + esc(sct[1]) + '</button></li>'; }).join('') + '</ol></aside>' +
         '<article>' +
-          '<section class="cs-sec" id="cs-context"><h2>Context</h2><p>' + esc(c.context) + '</p></section>' +
-          '<section class="cs-sec" id="cs-problem"><h2>Problem &amp; solution</h2><div class="ps-grid">' +
+          '<section class="cs-sec" id="cs-context"><h2>Project overview</h2><p>' + esc(c.context) + '</p></section>' +
+          '<section class="cs-sec" id="cs-problem"><h2>The challenge</h2><div class="ps-grid">' +
             '<div class="ps-card" style="--c:var(--blush)"><span class="tag">The problem</span><p>' + esc(c.problem) + '</p></div>' +
             '<div class="ps-card" style="--c:var(--sky)"><span class="tag">The solution</span><p>' + esc(c.solution) + '</p></div>' +
           '</div></section>' +
-          '<section class="cs-sec" id="cs-research"><h2><span class="num" aria-hidden="true">1</span>Research</h2><p>' + esc(r.text) + '</p>' +
+          '<section class="cs-sec" id="cs-research"><h2><span class="num" aria-hidden="true">1</span>Research &amp; insights</h2><p>' + esc(r.text) + '</p>' +
             (r.methods && r.methods.length ? '<h3>What I did</h3>' + list(r.methods) : '') +
             (r.insights && r.insights.length ? '<div class="note"><span class="tag">What I found</span>' + list(r.insights) + '</div>' : '') +
             '<div class="cs-shots one">' + shot(r.image, r.caption, 'var(--butter)', '16/8') + '</div>' +
           '</section>' +
-          '<section class="cs-sec" id="cs-design"><h2><span class="num" aria-hidden="true">2</span>Design</h2><p>' + esc(d.text) + '</p>' +
+          '<section class="cs-sec" id="cs-design"><h2><span class="num" aria-hidden="true">2</span>Design &amp; iteration</h2><p>' + esc(d.text) + '</p>' +
             (d.decisions && d.decisions.length ? '<h3>Key decisions</h3>' + list(d.decisions) : '') +
             (images.length ? '<div class="cs-shots' + (images.length === 1 ? ' one' : '') + '">' + images.map(function(src, k){ return shot(src, (d.captions || [])[k], k % 2 ? 'var(--blush)' : 'var(--sky)', '4/3'); }).join('') + '</div>' : '') +
           '</section>' +
-          '<section class="cs-sec" id="cs-results"><h2><span class="num" aria-hidden="true">3</span>Results</h2>' +
+          '<section class="cs-sec" id="cs-results"><h2><span class="num" aria-hidden="true">3</span>Outcomes &amp; impact</h2>' +
             (res.metrics && res.metrics.length ? '<div class="metrics">' + res.metrics.map(function(m){ return '<div class="metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>'; }).join('') + '</div>' : '') +
             '<p>' + esc(res.text) + '</p>' +
           '</section>' +
-          '<section class="cs-sec" id="cs-learned"><h2>What I learned</h2><div class="reflect"><span class="tag">a note from me</span><p>' + esc(c.reflection) + '</p></div></section>' +
+          '<section class="cs-sec" id="cs-learned"><h2>Reflection</h2><div class="reflect"><span class="tag">a note from me</span><p>' + esc(c.reflection) + '</p></div></section>' +
         '</article>' +
       '</div>' +
       '<nav class="cs-next" aria-label="More case studies">' +
