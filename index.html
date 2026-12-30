@@ -454,7 +454,7 @@ a.file:focus-visible{outline-offset:6px}
 .file .meta{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--card-soft)}
 .file .stickynote{background:var(--butter);padding:12px 14px;font-family:var(--font-marker);font-size:1rem;line-height:1.3;transform:rotate(1.5deg);border:1px solid rgba(43,27,29,.1)}
 .file .read{font-family:var(--font-marker);font-size:1.05rem;color:#A33A6C}
-.process{margin-top:clamp(40px,6vw,72px)}
+.process{margin:4px 0 clamp(44px,6vw,72px)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:step}
 .process-lede{margin-top:14px;font-size:1.15rem;color:var(--ink-soft);max-width:52ch}
 .steps .step b{display:block;font-family:var(--font-marker);font-weight:400;font-size:1.2rem;line-height:1.15}
@@ -802,7 +802,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       <p class="lede">A collection of digital experiences shaped by research, strategy and thoughtful design. From complex journeys to everyday interactions,<br class="br-wide"> I focus on making things clearer, simpler and more human.</p>
     </div>
     <div class="view-body">
-      <div class="files" id="caseList"></div>
       <div class="process">
         <div class="sec-head" style="margin-bottom:0"><h2>Behind the <span class="mk">design</span></h2></div>
         <p class="process-lede">Every design decision starts with understanding why.</p>
@@ -814,6 +813,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
           <li class="step"><span><b>Reflect</b><small>Impact and learnings</small></span></li>
         </ol>
       </div>
+      <div class="files" id="caseList"></div>
     </div>
     <div class="next"><span class="marker">up next:</span><button class="btn" data-go="graphic">Graphic design →</button></div>
   </div>
