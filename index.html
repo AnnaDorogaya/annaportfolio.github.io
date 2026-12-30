@@ -392,13 +392,14 @@ a.file:focus-visible{outline-offset:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{border:1.5px solid rgba(43,27,29,.55);border-radius:999px;padding:2px 11px;font-size:.85rem;line-height:1.5}
 .cs-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:clamp(40px,6vw,64px);align-items:start}
-.cs-toc{position:sticky;top:calc(96px + env(safe-area-inset-top,0px))}
+.cs-toc{position:sticky;top:calc(var(--toph,72px) + 24px)}
+.cs-toc .toc-toggle{display:none}
 .cs-toc p{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
 .cs-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .cs-toc button{width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;font-size:.98rem;color:var(--ink-soft)}
 .cs-toc button:hover{background:var(--paper-2);color:var(--ink)}
 .cs-toc button[aria-current="true"]{color:var(--ink);font-weight:600;background:linear-gradient(90deg,var(--brush) 0 4px,transparent 4px)}
-.cs-sec{padding-block:0 clamp(48px,7vw,80px)}
+.cs-sec{padding-block:0 clamp(48px,7vw,80px);scroll-margin-top:calc(var(--toph,72px) + 24px)}
 .cs-sec h2{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
 .cs-sec h2 .num{
   display:grid;place-items:center;flex:none;width:42px;height:42px;
@@ -431,11 +432,23 @@ a.file:focus-visible{outline-offset:6px}
 .cs-next .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:860px){
   .cs-layout{grid-template-columns:minmax(0,1fr)}
-  .cs-toc{position:static}
-  .cs-toc ol{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-  .cs-toc li{flex:none;scroll-snap-align:start}
-  .cs-toc button{width:auto;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px}
-  .cs-toc button[aria-current="true"]{background:var(--blush);color:var(--dark);border-color:var(--blush)}
+  .cs-toc{top:calc(var(--toph,0px) + 8px);z-index:15}
+  .cs-toc>p{display:none}
+  .cs-toc .toc-toggle{
+    display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 16px;text-align:left;
+    background:var(--card);color:var(--card-ink);border:1.5px solid rgba(43,27,29,.18);border-radius:12px;box-shadow:0 6px 14px var(--shadow);font-size:1rem
+  }
+  .cs-toc .toc-toggle .lbl{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--card-soft)}
+  .cs-toc .toc-toggle .cur{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs-toc .toc-toggle:hover{background:var(--card);color:var(--card-ink)}
+  .cs-toc .toc-toggle .chev{transition:transform .2s}
+  .cs-toc.open .toc-toggle .chev{transform:rotate(180deg)}
+  .cs-toc ol{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:6px;background:var(--card);border-radius:12px;box-shadow:0 12px 26px var(--shadow)}
+  .cs-toc.open ol{display:grid}
+  .cs-toc ol button{color:var(--card-ink);min-height:44px}
+  .cs-toc ol button:hover{background:rgba(43,27,29,.06);color:var(--card-ink)}
+  .cs-toc ol button[aria-current="true"]{background:var(--blush);color:var(--dark)}
+  .cs-sec{scroll-margin-top:calc(var(--toph,72px) + 76px)}
   .cs-meta,.ps-grid,.metrics{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:600px) and (max-width:860px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -927,11 +940,15 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     currentView = cs ? 'case' : name;
     if(cs) renderCase(cs);
     views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== currentView; });
+    if(cs) updateToc();
     var key = name === 'about' ? 'about' : 'work';
     Array.prototype.forEach.call(navLinks, function(b){
       if(b.getAttribute('data-nav') === key) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
     return name;
+  }
+  function smoothOrNot(){
+    try{ return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }catch(e){ return 'smooth'; }
   }
   function focusHeading(){
     var h = document.querySelector('[data-view="' + currentView + '"] h1');
@@ -943,7 +960,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     if(changed){ try{ location.hash = n; }catch(e){} }
     if(scrollId){
       var el = document.getElementById(scrollId);
-      if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 40);
+      if(el) setTimeout(function(){ el.scrollIntoView({behavior:smoothOrNot(), block:'start'}); }, 40);
     } else {
       window.scrollTo({top:0,behavior:'instant'});
       focusHeading();
@@ -958,7 +975,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     else if(sc){
       e.preventDefault();
       var el = document.getElementById(sc);
-      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      if(el) el.scrollIntoView({behavior:smoothOrNot(), block:'start'});
     }
   });
   window.addEventListener('hashchange', function(){
@@ -1057,7 +1074,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   }).join('');
 
   /* one case study page */
-  var tocObs = null;
   function renderCase(c){
     var i = caseStudies.indexOf(c);
     var prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
@@ -1076,7 +1092,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
         (c.team ? '<div><dt>Team</dt><dd>' + esc(c.team) + '</dd></div>' : '') +
       '</dl>' +
       '<div class="cs-layout">' +
-        '<aside class="cs-toc" aria-label="On this page"><p>On this page</p><ol>' + secs.map(function(sct){ return '<li><button data-scroll="' + sct[0] + '">' + esc(sct[1]) + '</button></li>'; }).join('') + '</ol></aside>' +
+        '<aside class="cs-toc" aria-label="On this page"><p>On this page</p><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="tocList"><span class="lbl">On this page</span><span class="cur">' + esc(secs[0][1]) + '</span><span class="chev" aria-hidden="true">▾</span></button><ol id="tocList">' + secs.map(function(sct){ return '<li><button data-scroll="' + sct[0] + '">' + esc(sct[1]) + '</button></li>'; }).join('') + '</ol></aside>' +
         '<article>' +
           '<section class="cs-sec" id="cs-context"><h2>Project overview</h2><p>' + esc(c.context) + '</p></section>' +
           '<section class="cs-sec" id="cs-problem"><h2>The challenge</h2><div class="ps-grid">' +
@@ -1106,19 +1122,46 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       '</nav>';
     document.getElementById('caseView').innerHTML = html;
 
-    /* highlight the section you're reading in "On this page" */
-    if(tocObs) tocObs.disconnect();
-    if('IntersectionObserver' in window){
-      var btns = document.querySelectorAll('#caseView .cs-toc button');
-      tocObs = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(!e.isIntersecting) return;
-          Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-current', b.getAttribute('data-scroll') === e.target.id ? 'true' : 'false'); });
-        });
-      }, {rootMargin:'-30% 0px -60% 0px'});
-      Array.prototype.forEach.call(document.querySelectorAll('#caseView .cs-sec'), function(sec){ tocObs.observe(sec); });
-    }
+    /* "On this page": collapsible on phones */
+    var toc = document.querySelector('#caseView .cs-toc');
+    var toggle = toc.querySelector('.toc-toggle');
+    toggle.addEventListener('click', function(){ setTocOpen(!toc.classList.contains('open')); });
+    toc.querySelector('ol').addEventListener('click', function(e){ if(e.target.closest('button')) setTocOpen(false); });
   }
+  function setTocOpen(open){
+    var toc = document.querySelector('#caseView .cs-toc');
+    if(!toc) return;
+    toc.classList.toggle('open', open);
+    toc.querySelector('.toc-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  /* highlight the section whose top has passed a line just below the sticky header */
+  function updateToc(){
+    if(currentView !== 'case') return;
+    var secEls = document.querySelectorAll('#caseView .cs-sec');
+    if(!secEls.length) return;
+    /* sections land at their scroll margin when picked; count one as current once its top is within 60px of that spot */
+    var line = (parseFloat(getComputedStyle(secEls[0]).scrollMarginTop) || topbar.offsetHeight) + 60;
+    var active = secEls[0];
+    Array.prototype.forEach.call(secEls, function(sec){ if(sec.getBoundingClientRect().top <= line) active = sec; });
+    Array.prototype.forEach.call(document.querySelectorAll('#caseView .cs-toc ol button'), function(btn){
+      var on = btn.getAttribute('data-scroll') === active.id;
+      btn.setAttribute('aria-current', on ? 'true' : 'false');
+      if(on) document.querySelector('#caseView .toc-toggle .cur').textContent = btn.textContent;
+    });
+  }
+  var tocTick = false;
+  window.addEventListener('scroll', function(){
+    if(tocTick) return; tocTick = true;
+    requestAnimationFrame(function(){ tocTick = false; updateToc(); });
+  }, {passive:true});
+  document.addEventListener('click', function(e){ if(!e.target.closest('.cs-toc')) setTocOpen(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setTocOpen(false); });
+
+  /* sticky offsets follow the real header height (it wraps onto two lines on phones) */
+  var topbar = document.querySelector('.topbar');
+  function setTopbarHeight(){ document.documentElement.style.setProperty('--toph', topbar.offsetHeight + 'px'); }
+  setTopbarHeight();
+  window.addEventListener('resize', setTopbarHeight);
 
   document.getElementById('skipBtn').addEventListener('click', function(){ focusHeading(); });
   show((location.hash || '').replace('#','') || 'home');
