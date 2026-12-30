@@ -428,6 +428,26 @@ a.file:focus-visible{outline-offset:6px}
 .insight .impl{margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(43,27,29,.3)}
 .insight .impl p{margin-top:4px;font-size:1rem;line-height:1.45;max-width:none}
 .insight .src{display:block;margin-top:12px;font-size:.8rem;color:#6B5A1E}
+.dsub{margin-top:34px}
+.dsub h3{margin-top:0}
+.dsub>p{max-width:65ch}
+.pains{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pains span{background:var(--card);color:var(--card-ink);border-left:4px solid #C9567F;padding:8px 12px;font-size:.95rem;box-shadow:0 3px 8px var(--shadow)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.decision{background:var(--card);color:var(--card-ink);padding:18px 20px;box-shadow:0 6px 14px var(--shadow);border-radius:4px}
+.decision b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.2rem;line-height:1.2}
+.decision p{margin-top:10px;font-size:.98rem;line-height:1.45;max-width:none}
+.decision p span{display:block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--card-soft);margin-bottom:2px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.compare .shot{position:relative}
+.ba{position:absolute;z-index:2;top:18px;left:18px;background:var(--card);color:var(--card-ink);border:1.5px solid var(--card-ink);border-radius:999px;padding:2px 12px;font-family:var(--font-marker);font-size:.95rem}
+.ba.after{background:#A33A6C;color:#fff;border-color:#A33A6C}
+.final{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:22px;align-items:end}
+.final-cap{margin-top:12px;font-size:.95rem;color:var(--ink-soft)}
+.a11y{list-style:none;padding:0;display:grid;gap:8px}
+.a11y li{position:relative;padding-left:30px}
+.a11y li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border:1.6px solid #A33A6C;border-radius:52% 46% 55% 44% / 48% 55% 45% 52%}
+.a11y li::after{content:"";position:absolute;left:5px;top:.42em;width:8px;height:4px;border-left:2px solid #A33A6C;border-bottom:2px solid #A33A6C;transform:rotate(-45deg)}
 .note{position:relative;margin-top:26px;max-width:640px;background:var(--butter);color:var(--card-ink);padding:22px 24px;box-shadow:0 8px 16px var(--shadow);transform:rotate(.8deg);border:1px solid rgba(43,27,29,.1)}
 .note .tag{font-family:var(--font-marker);font-size:1.2rem;margin-bottom:8px;display:block}
 .note ul{font-size:1.02rem}
@@ -460,10 +480,10 @@ a.file:focus-visible{outline-offset:6px}
   .cs-toc ol button:hover{background:rgba(43,27,29,.06);color:var(--card-ink)}
   .cs-toc ol button[aria-current="true"]{background:var(--blush);color:var(--dark)}
   .cs-sec{scroll-margin-top:calc(var(--toph,72px) + 76px)}
-  .cs-meta,.ps-grid,.metrics,.insights{grid-template-columns:minmax(0,1fr)}
+  .cs-meta,.ps-grid,.metrics,.insights,.decisions{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:600px) and (max-width:860px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.cs-shots{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cs-shots,.compare{grid-template-columns:minmax(0,1fr)}.final{grid-template-columns:minmax(0,1fr)}.final .mob{max-width:240px;margin-inline:auto}}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,40px)}
 .file{
   position:relative;background:var(--card);color:var(--card-ink);padding:28px 22px 22px;box-shadow:0 10px 22px var(--shadow);
@@ -1019,9 +1039,18 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
         image:'', caption:'Research artefact: affinity map, journey map or survey chart'
       },
       design:{
-        text:'How you went from insight to solution: sketches, wireframes, iterations and testing.',
-        decisions:['Decision 1 and why you made it','Decision 2 and why','What changed after testing'],
-        images:['',''], captions:['Wireframes or early sketches','Final screens']
+        text:'One or two sentences on how you went from insight to solution.',
+        /* every part is optional: leave it out or empty and it won't show */
+        current:{ text:'What the existing experience was like.', pains:['Pain point 1','Pain point 2','Pain point 3'], image:'', caption:'Existing page, annotated' },
+        ia:{ text:'How you reorganised the content and navigation.', image:'', caption:'Sitemap or user flow' },
+        explore:{ text:'Early ideas and what you learned from testing them.', images:['',''], captions:['Low-fi wireframes','Explorations and variations'] },
+        decisions:[
+          {title:'Decision 1', why:'Why you chose it.', tradeoff:'What you gave up, and why it was worth it.'},
+          {title:'Decision 2', why:'Why you chose it.', tradeoff:'The trade-off you accepted.'}
+        ],
+        compare:{ before:'', after:'', beforeNote:'What was wrong', afterNote:'What changed' },
+        final:{ desktop:'', mobile:'', caption:'Final design' },
+        a11y:['Colour contrast meets WCAG AA','Tap targets at least 44px','Clear labels and focus states for keyboard users']
       },
       results:{
         metrics:[{value:'+00%',label:'Add a real result, e.g. task success rate'},{value:'00',label:'Add a real result'},{value:'0.0',label:'Add a real result'}],
@@ -1039,7 +1068,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       problem:'What was going wrong, and for whom?',
       solution:'What you designed and how it solves the problem.',
       research:{text:'Where the evidence came from.',insights:[{icon:'chart', stat:'00%', label:'Add a real finding', implication:'What this finding meant for the design.', source:'Source and dates'}],image:'',caption:'Research artefact'},
-      design:{text:'How you went from insight to solution.',decisions:[],images:['',''],captions:['Wireframes','Final screens']},
+      design:{text:'How you went from insight to solution.',current:{text:'What the existing experience was like.',pains:[],image:'',caption:'Existing experience'},decisions:[{title:'Key decision',why:'Why you chose it.',tradeoff:'The trade-off you accepted.'}],compare:{before:'',after:'',beforeNote:'Before',afterNote:'After'},final:{desktop:'',mobile:'',caption:'Final design'},a11y:[]},
       results:{metrics:[{value:'+00%',label:'Add a real result'},{value:'00',label:'Add a real result'}],text:'What changed.'},
       reflection:'What you learned, in your own words.'
     },
@@ -1053,7 +1082,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       problem:'What was going wrong, and for whom?',
       solution:'What you designed and how it solves the problem.',
       research:{text:'Where the evidence came from.',insights:[{icon:'chart', stat:'00%', label:'Add a real finding', implication:'What this finding meant for the design.', source:'Source and dates'}],image:'',caption:'Research artefact'},
-      design:{text:'How you went from insight to solution.',decisions:[],images:['',''],captions:['Wireframes','Final screens']},
+      design:{text:'How you went from insight to solution.',current:{text:'What the existing experience was like.',pains:[],image:'',caption:'Existing experience'},decisions:[{title:'Key decision',why:'Why you chose it.',tradeoff:'The trade-off you accepted.'}],compare:{before:'',after:'',beforeNote:'Before',afterNote:'After'},final:{desktop:'',mobile:'',caption:'Final design'},a11y:[]},
       results:{metrics:[{value:'+00%',label:'Add a real result'}],text:'What changed.'},
       reflection:'What you learned, in your own words.'
     }
@@ -1093,6 +1122,36 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       (n.source ? '<small class="src">' + esc(n.source) + '</small>' : '') +
     '</div>';
   }
+  /* Design & iteration: each part shows only when it has content */
+  function sub(title, body){ return body ? '<div class="dsub"><h3>' + esc(title) + '</h3>' + body + '</div>' : ''; }
+  function para(t){ return t ? '<p>' + esc(t) + '</p>' : ''; }
+  function designParts(d){
+    var out = '';
+    var cur = d.current;
+    if(cur) out += sub('Where it started', para(cur.text) +
+      (cur.pains && cur.pains.length ? '<div class="pains">' + cur.pains.map(function(pn){ return '<span>' + esc(pn) + '</span>'; }).join('') + '</div>' : '') +
+      (cur.caption ? '<div class="cs-shots one">' + shot(cur.image, cur.caption, 'var(--paper-2)', '16/8') + '</div>' : ''));
+    var ia = d.ia;
+    if(ia) out += sub('Information architecture', para(ia.text) + (ia.caption ? '<div class="cs-shots one">' + shot(ia.image, ia.caption, 'var(--sky)', '16/8') + '</div>' : ''));
+    var ex = d.explore;
+    if(ex){ var im = ex.images || []; out += sub('Wireframes and explorations', para(ex.text) +
+      (im.length ? '<div class="cs-shots' + (im.length === 1 ? ' one' : '') + '">' + im.map(function(src, k){ return shot(src, (ex.captions || [])[k], k % 2 ? 'var(--blush)' : 'var(--sky)', '4/3'); }).join('') + '</div>' : '')); }
+    if(d.decisions && d.decisions.length) out += sub('Key decisions and trade-offs', '<div class="decisions">' + d.decisions.map(function(dc){
+      return '<div class="decision"><b>' + esc(dc.title) + '</b>' + (dc.why ? '<p><span>Why</span>' + esc(dc.why) + '</p>' : '') + (dc.tradeoff ? '<p><span>Trade-off</span>' + esc(dc.tradeoff) + '</p>' : '') + '</div>';
+    }).join('') + '</div>');
+    var cp = d.compare;
+    if(cp) out += sub('Before and after', '<div class="compare">' +
+      '<figure class="shot"><span class="ba">Before</span>' + picture(cp.before, 'before', 'var(--paper-2)', '4/3') + (cp.beforeNote ? '<figcaption>' + esc(cp.beforeNote) + '</figcaption>' : '') + '</figure>' +
+      '<figure class="shot"><span class="ba after">After</span>' + picture(cp.after, 'after', 'var(--blush)', '4/3') + (cp.afterNote ? '<figcaption>' + esc(cp.afterNote) + '</figcaption>' : '') + '</figure>' +
+    '</div>');
+    var fn = d.final;
+    if(fn) out += sub('Final design', '<div class="final">' +
+      '<figure class="shot desk">' + picture(fn.desktop, 'desktop · 16:10', 'var(--sky)', '16/10') + '<figcaption>Desktop</figcaption></figure>' +
+      '<figure class="shot mob">' + picture(fn.mobile, 'mobile · 9:19', 'var(--butter)', '9/19') + '<figcaption>Mobile</figcaption></figure>' +
+    '</div>' + (fn.caption ? '<p class="final-cap">' + esc(fn.caption) + '</p>' : ''));
+    if(d.a11y && d.a11y.length) out += sub('Accessibility', '<ul class="a11y">' + d.a11y.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
+    return out;
+  }
   function list(items){
     if(!items || !items.length) return '';
     return '<ul>' + items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
@@ -1115,7 +1174,6 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     var next = caseStudies[(i + 1) % caseStudies.length];
     var r = c.research || {}, d = c.design || {}, res = c.results || {};
     var secs = [['cs-context','Project overview'],['cs-problem','The challenge'],['cs-research','Research & insights'],['cs-design','Design & iteration'],['cs-results','Outcomes & impact'],['cs-learned','Reflection']];
-    var images = d.images || [];
     var html =
       '<nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><button data-go="ux">UX design</button><span aria-hidden="true">/</span><span aria-current="page">' + esc(c.title) + '</span></nav>' +
       '<header class="cs-head"><span class="kicker">' + esc([c.company, c.industry].filter(Boolean).join(' / ') || 'case study') + '</span><h1 tabindex="-1">' + esc(c.title) + '</h1><p class="lede">' + esc(c.info) + '</p></header>' +
@@ -1139,8 +1197,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
             '<div class="cs-shots one">' + shot(r.image, r.caption, 'var(--butter)', '16/8') + '</div>' +
           '</section>' +
           '<section class="cs-sec" id="cs-design"><h2><span class="num" aria-hidden="true">2</span>Design &amp; iteration</h2><p>' + esc(d.text) + '</p>' +
-            (d.decisions && d.decisions.length ? '<h3>Key decisions</h3>' + list(d.decisions) : '') +
-            (images.length ? '<div class="cs-shots' + (images.length === 1 ? ' one' : '') + '">' + images.map(function(src, k){ return shot(src, (d.captions || [])[k], k % 2 ? 'var(--blush)' : 'var(--sky)', '4/3'); }).join('') + '</div>' : '') +
+            designParts(d) +
           '</section>' +
           '<section class="cs-sec" id="cs-results"><h2><span class="num" aria-hidden="true">3</span>Outcomes &amp; impact</h2>' +
             (res.metrics && res.metrics.length ? '<div class="metrics">' + res.metrics.map(function(m){ return '<div class="metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>'; }).join('') + '</div>' : '') +
