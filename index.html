@@ -971,7 +971,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
      Leave an image as '' to show a labelled placeholder. Empty lists and '' fields show what to add. */
   var caseStudies = [
     {
-      id:'one', title:'Case study title', company:'Company name', year:'2025', color:'var(--sky)',
+      id:'one', title:'Case study title', company:'Company name', industry:'Industry', year:'2025', color:'var(--sky)',
       info:'One line on what this is, e.g. "Redesigning checkout for a local food app".',
       cover:'',
       role:'UX designer', also:['User research','Usability testing','Wireframing','UI design'],
@@ -997,7 +997,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       reflection:'What you learned and what you would do differently next time, in your own words.'
     },
     {
-      id:'two', title:'Case study title', company:'Company name', year:'2024', color:'var(--blush)',
+      id:'two', title:'Case study title', company:'Company name', industry:'Industry', year:'2024', color:'var(--blush)',
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Information architecture','Prototyping'],
@@ -1011,7 +1011,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       reflection:'What you learned, in your own words.'
     },
     {
-      id:'three', title:'Case study title', company:'Company name', year:'2024', color:'var(--butter)',
+      id:'three', title:'Case study title', company:'Company name', industry:'Industry', year:'2024', color:'var(--butter)',
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Usability testing'],
@@ -1066,7 +1066,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     var images = d.images || [];
     var html =
       '<nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><button data-go="ux">UX design</button><span aria-hidden="true">/</span><span aria-current="page">' + esc(c.title) + '</span></nav>' +
-      '<header class="cs-head"><span class="kicker">case study</span><h1 tabindex="-1">' + esc(c.title) + '</h1><p class="lede">' + esc(c.info) + '</p></header>' +
+      '<header class="cs-head"><span class="kicker">' + esc([c.company, c.industry].filter(Boolean).join(' / ') || 'case study') + '</span><h1 tabindex="-1">' + esc(c.title) + '</h1><p class="lede">' + esc(c.info) + '</p></header>' +
       '<div class="cs-hero shot"><span class="tape pink"></span>' + picture(c.cover, 'hero image · 16:9', c.color) + '</div>' +
       '<dl class="cs-meta">' +
         '<div><dt>My role</dt><dd><span class="role">' + esc(c.role) + '</span>' + (c.also && c.also.length ? '<div class="chips" aria-label="Also did">' + c.also.map(function(a){ return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') + '</dd></div>' +
