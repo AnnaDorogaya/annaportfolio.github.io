@@ -364,6 +364,79 @@ section{position:relative;padding-block:clamp(48px,7vw,96px);scroll-margin-top:c
 .next .marker{color:var(--berry);font-size:1.3rem;margin-right:6px}
 
 /* UX */
+a.file{text-decoration:none;color:var(--card-ink)}
+a.file:focus-visible{outline-offset:6px}
+.file .info{font-size:1rem;line-height:1.45;color:var(--card-ink)}
+.file .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* case study page */
+.ph-img{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--sky);aspect-ratio:var(--ar,16/9);max-width:100%}
+.ph-img::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.7) 3px,transparent 3.5px);background-size:22px 22px}
+.ph-img span{position:relative;background:var(--card);color:var(--card-ink);padding:3px 10px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.shot{position:relative;margin:0;background:var(--card);padding:10px;box-shadow:0 10px 22px var(--shadow)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 4px 2px;font-size:.9rem;color:var(--card-soft)}
+.cs-head{padding-block:18px 8px;max-width:820px}
+.cs-head .kicker{display:inline-block;font-family:var(--font-marker);color:var(--berry);font-size:1.3rem;transform:rotate(-3deg)}
+.cs-head h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,6.6vw,4.8rem);line-height:1;letter-spacing:-.025em;text-wrap:balance;margin-top:8px}
+.cs-head .lede{margin-top:18px;max-width:58ch;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
+.cs-hero{position:relative;margin-top:30px;transform:rotate(-.6deg)}
+.cs-hero .tape{top:-13px;left:8%;transform:rotate(-5deg)}
+.cs-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:38px;background:var(--card);color:var(--card-ink);padding:24px 26px;box-shadow:0 8px 18px var(--shadow);border-radius:4px}
+.cs-meta dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--card-soft)}
+.cs-meta dd{margin:6px 0 0;font-size:1.05rem;line-height:1.4}
+.cs-meta .role{font-family:var(--font-display);font-weight:600;font-size:1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{border:1.5px solid rgba(43,27,29,.55);border-radius:999px;padding:2px 11px;font-size:.85rem;line-height:1.5}
+.cs-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:clamp(40px,6vw,64px);align-items:start}
+.cs-toc{position:sticky;top:calc(96px + env(safe-area-inset-top,0px))}
+.cs-toc p{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.cs-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cs-toc button{width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;font-size:.98rem;color:var(--ink-soft)}
+.cs-toc button:hover{background:var(--paper-2);color:var(--ink)}
+.cs-toc button[aria-current="true"]{color:var(--ink);font-weight:600;background:linear-gradient(90deg,var(--brush) 0 4px,transparent 4px)}
+.cs-sec{padding-block:0 clamp(48px,7vw,80px)}
+.cs-sec h2{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+.cs-sec h2 .num{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  background:repeating-linear-gradient(-35deg,#3A2A2D 0 3px,#55444A 3px 6px);color:var(--butter);
+  font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1.3rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 2px 3px var(--shadow);
+}
+.cs-sec p{max-width:65ch;font-size:1.08rem;line-height:1.65}
+.cs-sec p+p{margin-top:12px}
+.cs-sec h3{font-family:var(--font-display);font-weight:600;font-size:1.25rem;margin:26px 0 10px}
+.cs-sec ul{margin:0;padding-left:1.2em;max-width:62ch;display:grid;gap:6px;font-size:1.05rem;line-height:1.55}
+.ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ps-card{background:var(--card);color:var(--card-ink);padding:22px 22px 24px;box-shadow:0 8px 18px var(--shadow);border-top:8px solid var(--c)}
+.ps-card:first-child{transform:rotate(-.6deg)}.ps-card:last-child{transform:rotate(.6deg)}
+.ps-card .tag{font-family:var(--font-marker);font-size:1.2rem}
+.ps-card p{margin-top:8px;font-size:1.05rem}
+.cs-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.cs-shots.one{grid-template-columns:minmax(0,1fr)}
+.note{position:relative;margin-top:26px;max-width:640px;background:var(--butter);color:var(--card-ink);padding:22px 24px;box-shadow:0 8px 16px var(--shadow);transform:rotate(.8deg);border:1px solid rgba(43,27,29,.1)}
+.note .tag{font-family:var(--font-marker);font-size:1.2rem;margin-bottom:8px;display:block}
+.note ul{font-size:1.02rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:6px 22px}
+.metric{background:var(--card);color:var(--card-ink);padding:20px 18px;box-shadow:0 8px 18px var(--shadow);border-radius:4px}
+.metric b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1;color:#A33A6C}
+.metric span{display:block;margin-top:8px;font-size:.95rem;line-height:1.4}
+.reflect{position:relative;max-width:680px;background:var(--blush);color:var(--card-ink);padding:26px 26px 24px;box-shadow:0 8px 16px var(--shadow);transform:rotate(-.6deg)}
+.reflect .tag{font-family:var(--font-marker);font-size:1.35rem;display:block;margin-bottom:8px}
+.reflect p{font-size:1.1rem;line-height:1.6}
+.cs-next{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-block:28px 64px;border-top:2px dashed var(--line)}
+.cs-next .btn{max-width:100%;font-family:var(--font-display);font-weight:600;font-size:1.1rem}
+.cs-next .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px){
+  .cs-layout{grid-template-columns:minmax(0,1fr)}
+  .cs-toc{position:static}
+  .cs-toc ol{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+  .cs-toc li{flex:none;scroll-snap-align:start}
+  .cs-toc button{width:auto;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px}
+  .cs-toc button[aria-current="true"]{background:var(--blush);color:var(--dark);border-color:var(--blush)}
+  .cs-meta,.ps-grid,.metrics{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:600px) and (max-width:860px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.cs-shots{grid-template-columns:minmax(0,1fr)}}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,40px)}
 .file{
   position:relative;background:var(--card);color:var(--card-ink);padding:28px 22px 22px;box-shadow:0 10px 22px var(--shadow);
@@ -719,25 +792,22 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     <div class="view-head">
       <svg class="star" style="right:2%;top:30px;width:52px;height:52px;transform:rotate(12deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#star-dots-sky"/></svg>
       <h1 tabindex="-1"><span class="ol" style="--f:var(--sky)">UX design</span> <span class="marker">process first</span></h1>
-      <p class="lede">Each file is one case study: the problem, my role, how I got to the answer and what changed. Prototypes sit next to the screens so you can click through them.</p>
+      <p class="lede">Each file is one project, told from the first question to the final result: what was wrong, what I learned from research, what I designed and what changed.</p>
     </div>
     <div class="view-body">
-      <div class="files">
-        <article class="file"><div class="cover"><span>cover image</span></div><h3>Case study title</h3><p class="meta">Role · Team · Timeline</p><p class="stickynote">The key decision, in one line.</p><span class="read">Read case study →</span></article>
-        <article class="file"><div class="cover" style="background:var(--blush)"><span>cover image</span></div><h3>Case study title</h3><p class="meta">Role · Team · Timeline</p><p class="stickynote">What changed after launch.</p><span class="read">Read case study →</span></article>
-        <article class="file"><div class="cover" style="background:var(--butter)"><span>cover image</span></div><h3>Case study title</h3><p class="meta">Role · Team · Timeline</p><p class="stickynote">What I'd do differently.</p><span class="read">Read case study →</span></article>
-      </div>
+      <div class="files" id="caseList"></div>
       <div class="process">
         <div class="sec-head" style="margin-bottom:0"><h2>Inside every <span class="mk">file</span></h2><span class="felt"><svg viewBox="0 0 70 30" aria-hidden="true"><use href="#spin"/></svg>same order, every time</span></div>
-        <div class="steps"><span class="step">Problem</span><span class="arrow" aria-hidden="true">→</span><span class="step">My role</span><span class="arrow" aria-hidden="true">→</span><span class="step">Process</span><span class="arrow" aria-hidden="true">→</span><span class="step">Decisions</span><span class="arrow" aria-hidden="true">→</span><span class="step">Outcome</span></div>
-      </div>
-      <div class="proto">
-        <h3>Interactive prototype goes here</h3>
-        <p>Link or embed a clickable prototype so visitors can try the flow instead of reading about it.</p>
+        <div class="steps"><span class="step">Context</span><span class="arrow" aria-hidden="true">→</span><span class="step">Problem</span><span class="arrow" aria-hidden="true">→</span><span class="step">Research</span><span class="arrow" aria-hidden="true">→</span><span class="step">Design</span><span class="arrow" aria-hidden="true">→</span><span class="step">Results</span></div>
       </div>
     </div>
     <div class="next"><span class="marker">up next:</span><button class="btn" data-go="graphic">Graphic design →</button></div>
   </div>
+</main>
+
+<!-- CASE STUDY (filled from the caseStudies list in the script) -->
+<main id="view-case" data-view="case" hidden>
+  <div class="wrap" id="caseView"></div>
 </main>
 
 <!-- GRAPHIC -->
@@ -838,11 +908,15 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   var navLinks = document.querySelectorAll('.nav .link');
   var names = ['home','ux','graphic','content','about'];
   var current = 'home';
+  var currentView = 'home';
 
   function show(name){
-    if(names.indexOf(name) < 0) name = 'home';
+    var cs = findCase(name);
+    if(!cs && names.indexOf(name) < 0) name = 'home';
     current = name;
-    views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== name; });
+    currentView = cs ? 'case' : name;
+    if(cs) renderCase(cs);
+    views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== currentView; });
     var key = name === 'about' ? 'about' : 'work';
     Array.prototype.forEach.call(navLinks, function(b){
       if(b.getAttribute('data-nav') === key) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -850,7 +924,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
     return name;
   }
   function focusHeading(){
-    var h = document.querySelector('[data-view="' + current + '"] h1');
+    var h = document.querySelector('[data-view="' + currentView + '"] h1');
     if(h){ try{ h.focus({preventScroll:true}); }catch(e){} }
   }
   function go(name, scrollId){
@@ -861,7 +935,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       var el = document.getElementById(scrollId);
       if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 40);
     } else {
-      window.scrollTo(0,0);
+      window.scrollTo({top:0,behavior:'instant'});
       focusHeading();
     }
   }
@@ -879,8 +953,161 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
   });
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#','');
-    if(names.indexOf(h) >= 0 && h !== current){ show(h); window.scrollTo(0,0); focusHeading(); }
+    if((names.indexOf(h) >= 0 || findCase(h)) && h !== current){ show(h); window.scrollTo({top:0,behavior:'instant'}); focusHeading(); }
   });
+  /* ===== UX case studies =====
+     Edit or add case studies here. Each one gets a card on the UX page and its own page at #case-<id>.
+     Images: put files in /images and write the path, e.g. cover:'images/app-cover.webp'.
+     Leave an image as '' to show a labelled placeholder. Empty lists and '' fields show what to add. */
+  var caseStudies = [
+    {
+      id:'one', title:'Case study title', color:'var(--sky)',
+      info:'One line on what this is, e.g. "Redesigning checkout for a local food app".',
+      cover:'',
+      role:'UX designer', also:['User research','Usability testing','Wireframing','UI design'],
+      duration:'e.g. 3 months, 2025', tools:['Figma','FigJam','Maze'],
+      context:'Who was this for, what was going on and why did it matter? Two or three sentences a hiring manager can skim.',
+      problem:'What was going wrong, and for whom? One clear sentence, plus the evidence if you have it.',
+      solution:'What you designed and how it solves the problem. One or two sentences.',
+      research:{
+        text:'How you found out what people needed. Name the methods and who you talked to.',
+        methods:['e.g. 6 user interviews','e.g. Competitor review','e.g. Survey with 40 responses'],
+        insights:['Key insight 1: what you learned that changed the design','Key insight 2','Key insight 3'],
+        image:'', caption:'Research artefact: affinity map, journey map or survey chart'
+      },
+      design:{
+        text:'How you went from insight to solution: sketches, wireframes, iterations and testing.',
+        decisions:['Decision 1 and why you made it','Decision 2 and why','What changed after testing'],
+        images:['',''], captions:['Wireframes or early sketches','Final screens']
+      },
+      results:{
+        metrics:[{value:'+00%',label:'Add a real result, e.g. task success rate'},{value:'00',label:'Add a real result'},{value:'0.0',label:'Add a real result'}],
+        text:'What changed after launch or handoff. Use real numbers or quotes; if it never launched, say what testing showed.'
+      },
+      reflection:'What you learned and what you would do differently next time, in your own words.'
+    },
+    {
+      id:'two', title:'Case study title', color:'var(--blush)',
+      info:'One line on what this is.',
+      cover:'',
+      role:'UX designer', also:['User research','Information architecture','Prototyping'],
+      duration:'e.g. 6 weeks, 2024', tools:['Figma','Miro'],
+      context:'Who was this for, what was going on and why did it matter?',
+      problem:'What was going wrong, and for whom?',
+      solution:'What you designed and how it solves the problem.',
+      research:{text:'How you found out what people needed.',methods:[],insights:[],image:'',caption:'Research artefact'},
+      design:{text:'How you went from insight to solution.',decisions:[],images:['',''],captions:['Wireframes','Final screens']},
+      results:{metrics:[{value:'+00%',label:'Add a real result'},{value:'00',label:'Add a real result'}],text:'What changed.'},
+      reflection:'What you learned, in your own words.'
+    },
+    {
+      id:'three', title:'Case study title', color:'var(--butter)',
+      info:'One line on what this is.',
+      cover:'',
+      role:'UX designer', also:['User research','Usability testing'],
+      duration:'e.g. 2 months, 2024', tools:['Figma'],
+      context:'Who was this for, what was going on and why did it matter?',
+      problem:'What was going wrong, and for whom?',
+      solution:'What you designed and how it solves the problem.',
+      research:{text:'How you found out what people needed.',methods:[],insights:[],image:'',caption:'Research artefact'},
+      design:{text:'How you went from insight to solution.',decisions:[],images:['',''],captions:['Wireframes','Final screens']},
+      results:{metrics:[{value:'+00%',label:'Add a real result'}],text:'What changed.'},
+      reflection:'What you learned, in your own words.'
+    }
+  ];
+
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function findCase(hash){
+    if(!/^case-/.test(hash || '')) return null;
+    var id = hash.slice(5);
+    for(var i = 0; i < caseStudies.length; i++){ if(caseStudies[i].id === id) return caseStudies[i]; }
+    return null;
+  }
+  function picture(src, label, color, ratio){
+    if(src) return '<img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy">';
+    return '<div class="ph-img" style="background:' + (color || 'var(--sky)') + ';--ar:' + (ratio || '16/9') + '"><span>' + esc(label) + '</span></div>';
+  }
+  function shot(src, caption, color, ratio){
+    return '<figure class="shot">' + picture(src, caption, color, ratio) + (caption ? '<figcaption>' + esc(caption) + '</figcaption>' : '') + '</figure>';
+  }
+  function list(items){
+    if(!items || !items.length) return '';
+    return '<ul>' + items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+  }
+
+  /* cards on the UX page */
+  document.getElementById('caseList').innerHTML = caseStudies.map(function(c){
+    return '<a class="file" href="#case-' + esc(c.id) + '">' +
+      '<div class="cover" style="background:' + c.color + '">' + (c.cover ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy">' : '<span>cover image</span>') + '</div>' +
+      '<h3>' + esc(c.title) + '</h3>' +
+      '<p class="info">' + esc(c.info) + '</p>' +
+      '<p class="meta">' + esc(c.role) + ' · ' + esc(c.duration) + '</p>' +
+      '<span class="read">Read case study <span aria-hidden="true">→</span></span></a>';
+  }).join('');
+
+  /* one case study page */
+  var tocObs = null;
+  function renderCase(c){
+    var i = caseStudies.indexOf(c);
+    var prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
+    var next = caseStudies[(i + 1) % caseStudies.length];
+    var r = c.research || {}, d = c.design || {}, res = c.results || {};
+    var secs = [['cs-context','Context'],['cs-problem','Problem & solution'],['cs-research','Research'],['cs-design','Design'],['cs-results','Results'],['cs-learned','What I learned']];
+    var images = d.images || [];
+    var html =
+      '<nav class="crumbs" aria-label="Breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">/</span><button data-go="ux">UX design</button><span aria-hidden="true">/</span><span aria-current="page">' + esc(c.title) + '</span></nav>' +
+      '<header class="cs-head"><span class="kicker">case study</span><h1 tabindex="-1">' + esc(c.title) + '</h1><p class="lede">' + esc(c.info) + '</p></header>' +
+      '<div class="cs-hero shot"><span class="tape pink"></span>' + picture(c.cover, 'hero image · 16:9', c.color) + '</div>' +
+      '<dl class="cs-meta">' +
+        '<div><dt>My role</dt><dd><span class="role">' + esc(c.role) + '</span>' + (c.also && c.also.length ? '<div class="chips" aria-label="Also did">' + c.also.map(function(a){ return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') + '</dd></div>' +
+        '<div><dt>Duration</dt><dd>' + esc(c.duration) + '</dd></div>' +
+        '<div><dt>Tools</dt><dd><div class="chips">' + (c.tools || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div></dd></div>' +
+      '</dl>' +
+      '<div class="cs-layout">' +
+        '<aside class="cs-toc" aria-label="On this page"><p>On this page</p><ol>' + secs.map(function(sct){ return '<li><button data-scroll="' + sct[0] + '">' + esc(sct[1]) + '</button></li>'; }).join('') + '</ol></aside>' +
+        '<article>' +
+          '<section class="cs-sec" id="cs-context"><h2>Context</h2><p>' + esc(c.context) + '</p></section>' +
+          '<section class="cs-sec" id="cs-problem"><h2>Problem &amp; solution</h2><div class="ps-grid">' +
+            '<div class="ps-card" style="--c:var(--blush)"><span class="tag">The problem</span><p>' + esc(c.problem) + '</p></div>' +
+            '<div class="ps-card" style="--c:var(--sky)"><span class="tag">The solution</span><p>' + esc(c.solution) + '</p></div>' +
+          '</div></section>' +
+          '<section class="cs-sec" id="cs-research"><h2><span class="num" aria-hidden="true">1</span>Research</h2><p>' + esc(r.text) + '</p>' +
+            (r.methods && r.methods.length ? '<h3>What I did</h3>' + list(r.methods) : '') +
+            (r.insights && r.insights.length ? '<div class="note"><span class="tag">What I found</span>' + list(r.insights) + '</div>' : '') +
+            '<div class="cs-shots one">' + shot(r.image, r.caption, 'var(--butter)', '16/8') + '</div>' +
+          '</section>' +
+          '<section class="cs-sec" id="cs-design"><h2><span class="num" aria-hidden="true">2</span>Design</h2><p>' + esc(d.text) + '</p>' +
+            (d.decisions && d.decisions.length ? '<h3>Key decisions</h3>' + list(d.decisions) : '') +
+            (images.length ? '<div class="cs-shots' + (images.length === 1 ? ' one' : '') + '">' + images.map(function(src, k){ return shot(src, (d.captions || [])[k], k % 2 ? 'var(--blush)' : 'var(--sky)', '4/3'); }).join('') + '</div>' : '') +
+          '</section>' +
+          '<section class="cs-sec" id="cs-results"><h2><span class="num" aria-hidden="true">3</span>Results</h2>' +
+            (res.metrics && res.metrics.length ? '<div class="metrics">' + res.metrics.map(function(m){ return '<div class="metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>'; }).join('') + '</div>' : '') +
+            '<p>' + esc(res.text) + '</p>' +
+          '</section>' +
+          '<section class="cs-sec" id="cs-learned"><h2>What I learned</h2><div class="reflect"><span class="tag">a note from me</span><p>' + esc(c.reflection) + '</p></div></section>' +
+        '</article>' +
+      '</div>' +
+      '<nav class="cs-next" aria-label="More case studies">' +
+        '<a class="btn pop light" href="#case-' + esc(prev.id) + '"><span>← ' + esc(prev.title) + '</span></a>' +
+        '<button class="btn" data-go="ux">All case studies</button>' +
+        '<a class="btn pop" href="#case-' + esc(next.id) + '"><span>' + esc(next.title) + ' →</span></a>' +
+      '</nav>';
+    document.getElementById('caseView').innerHTML = html;
+
+    /* highlight the section you're reading in "On this page" */
+    if(tocObs) tocObs.disconnect();
+    if('IntersectionObserver' in window){
+      var btns = document.querySelectorAll('#caseView .cs-toc button');
+      tocObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(!e.isIntersecting) return;
+          Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-current', b.getAttribute('data-scroll') === e.target.id ? 'true' : 'false'); });
+        });
+      }, {rootMargin:'-30% 0px -60% 0px'});
+      Array.prototype.forEach.call(document.querySelectorAll('#caseView .cs-sec'), function(sec){ tocObs.observe(sec); });
+    }
+  }
+
   document.getElementById('skipBtn').addEventListener('click', function(){ focusHeading(); });
   show((location.hash || '').replace('#','') || 'home');
 
