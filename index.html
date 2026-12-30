@@ -385,7 +385,7 @@ a.file:focus-visible{outline-offset:6px}
 .cs-head .lede{margin-top:18px;max-width:58ch;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
 .cs-hero{position:relative;margin-top:30px;transform:rotate(-.6deg)}
 .cs-hero .tape{top:-13px;left:8%;transform:rotate(-5deg)}
-.cs-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:38px;background:var(--card);color:var(--card-ink);padding:24px 26px;box-shadow:0 8px 18px var(--shadow);border-radius:4px}
+.cs-meta{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:38px;background:var(--card);color:var(--card-ink);padding:24px 26px;box-shadow:0 8px 18px var(--shadow);border-radius:4px}
 .cs-meta dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--card-soft)}
 .cs-meta dd{margin:6px 0 0;font-size:1.05rem;line-height:1.4}
 .cs-meta .role{font-family:var(--font-display);font-weight:600;font-size:1.25rem}
@@ -976,6 +976,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       cover:'',
       role:'UX designer', also:['User research','Usability testing','Wireframing','UI design'],
       duration:'e.g. 3 months, 2025', tools:['Figma','FigJam','Maze'],
+      team:'e.g. Product manager, 2 developers, me',
       context:'Who was this for, what was going on and why did it matter? Two or three sentences a hiring manager can skim.',
       problem:'What was going wrong, and for whom? One clear sentence, plus the evidence if you have it.',
       solution:'What you designed and how it solves the problem. One or two sentences.',
@@ -1001,7 +1002,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Information architecture','Prototyping'],
-      duration:'e.g. 6 weeks, 2024', tools:['Figma','Miro'],
+      duration:'e.g. 6 weeks, 2024', tools:['Figma','Miro'], team:'Who you worked with',
       context:'Who was this for, what was going on and why did it matter?',
       problem:'What was going wrong, and for whom?',
       solution:'What you designed and how it solves the problem.',
@@ -1015,7 +1016,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Usability testing'],
-      duration:'e.g. 2 months, 2024', tools:['Figma'],
+      duration:'e.g. 2 months, 2024', tools:['Figma'], team:'Who you worked with',
       context:'Who was this for, what was going on and why did it matter?',
       problem:'What was going wrong, and for whom?',
       solution:'What you designed and how it solves the problem.',
@@ -1072,6 +1073,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
         '<div><dt>My role</dt><dd><span class="role">' + esc(c.role) + '</span>' + (c.also && c.also.length ? '<div class="chips" aria-label="Also did">' + c.also.map(function(a){ return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') + '</dd></div>' +
         '<div><dt>Duration</dt><dd>' + esc(c.duration) + '</dd></div>' +
         '<div><dt>Tools</dt><dd><div class="chips">' + (c.tools || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div></dd></div>' +
+        (c.team ? '<div><dt>Team</dt><dd>' + esc(c.team) + '</dd></div>' : '') +
       '</dl>' +
       '<div class="cs-layout">' +
         '<aside class="cs-toc" aria-label="On this page"><p>On this page</p><ol>' + secs.map(function(sct){ return '<li><button data-scroll="' + sct[0] + '">' + esc(sct[1]) + '</button></li>'; }).join('') + '</ol></aside>' +
