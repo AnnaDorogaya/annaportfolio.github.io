@@ -974,7 +974,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
      Leave an image as '' to show a labelled placeholder. Empty lists and '' fields show what to add. */
   var caseStudies = [
     {
-      id:'one', title:'Case study title', color:'var(--sky)',
+      id:'one', title:'Case study title', company:'Company name', color:'var(--sky)',
       info:'One line on what this is, e.g. "Redesigning checkout for a local food app".',
       cover:'',
       role:'UX designer', also:['User research','Usability testing','Wireframing','UI design'],
@@ -1000,7 +1000,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       reflection:'What you learned and what you would do differently next time, in your own words.'
     },
     {
-      id:'two', title:'Case study title', color:'var(--blush)',
+      id:'two', title:'Case study title', company:'Company name', color:'var(--blush)',
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Information architecture','Prototyping'],
@@ -1014,7 +1014,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       reflection:'What you learned, in your own words.'
     },
     {
-      id:'three', title:'Case study title', color:'var(--butter)',
+      id:'three', title:'Case study title', company:'Company name', color:'var(--butter)',
       info:'One line on what this is.',
       cover:'',
       role:'UX designer', also:['User research','Usability testing'],
@@ -1054,7 +1054,7 @@ footer{padding-block:28px 48px;display:flex;justify-content:space-between;gap:12
       '<div class="cover" style="background:' + c.color + '">' + (c.cover ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy">' : '<span>cover image</span>') + '</div>' +
       '<h3>' + esc(c.title) + '</h3>' +
       '<p class="info">' + esc(c.info) + '</p>' +
-      '<p class="meta">' + esc(c.role) + ' · ' + esc(c.duration) + '</p>' +
+      '<p class="meta">' + esc(c.company) + '</p>' +
       '<span class="read">Read case study <span aria-hidden="true">→</span></span></a>';
   }).join('');
 
